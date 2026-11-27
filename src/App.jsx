@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -10,6 +9,9 @@ import Menu from './pages/Menu';
 import WhatsAppButton from './components/WhatsAppButton';
 
 import ScrollToTop from './components/ScrollToTop';
+import SiteUnavailable from './components/SiteUnavailable';
+
+const SHOW_SITE_UNAVAILABLE = true;
 
 function AppContent() {
   const location = useLocation();
@@ -35,6 +37,10 @@ function AppContent() {
 }
 
 function App() {
+  if (SHOW_SITE_UNAVAILABLE) {
+    return <SiteUnavailable />;
+  }
+
   return (
     <Router>
       <AppContent />
