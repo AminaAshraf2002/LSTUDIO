@@ -526,7 +526,7 @@ const Home = () => {
                     <span className={styles.priceDesc}>Precision cut &amp; finish tailored to you</span>
                   </div>
                   <span className={styles.priceLine}></span>
-                  <span className={styles.priceValue}>₹ 699</span>
+                  <span className={styles.priceValue}>₹ 297</span>
                 </div>
                 <div className={styles.priceItem}>
                   <div className={styles.priceInfo}>
