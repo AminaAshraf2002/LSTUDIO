@@ -1,136 +1,40 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import styles from './Services.module.css';
 import Button from '../components/Button';
 import storeImg from '../assets/store.webp';
-import { motion, AnimatePresence } from 'framer-motion';
+import { menuCategories } from '../data/menuCategories';
 
 const siteUrl = 'https://www.lstudiosalons.in';
-const pageTitle = 'Salon & Beauty Services in Thrissur | L Studio Family Salon';
-const pageDescription = 'Explore L Studio Family Salon for professional salon care, hair styling, grooming and beauty services in Thrissur, Kerala. Enjoy quality care in a comfortable family-friendly environment.';
+const pageTitle = 'Service Catalogue 2026 | L Studio Premium Family Salon';
+const pageDescription = 'Explore the complete 2026 service catalogue and pricing for L Studio Premium Family Salon in Thrissur.';
 const pageImage = `${siteUrl}/assets/blacklogo-D.png`;
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'L Studio Family Salon Services',
+  '@type': 'OfferCatalog',
+  name: 'L Studio Premium Family Salon Service Catalogue 2026',
   description: pageDescription,
   url: `${siteUrl}/services`,
-  provider: {
-    '@type': 'BeautySalon',
-    name: 'L Studio Family Salon',
-    url: siteUrl
-  },
-  areaServed: 'Thrissur, Kerala, India',
-  hasOfferCatalog: {
+  itemListElement: menuCategories.map((category) => ({
     '@type': 'OfferCatalog',
-    name: 'Salon Services',
-    itemListElement: [
-      {
+    name: category.name,
+    itemListElement: category.groups.flatMap((group) =>
+      group.items.map((service) => ({
         '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Hair Cuts & Styling',
-          description: 'Skilled professionals sculpt and transform hair, crafting personalized looks.'
-        },
-        price: '800',
-        priceCurrency: 'INR'
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Hair Treatments',
-          description: 'Deep conditioning and restorative therapies for optimal hair health.'
-        },
-        price: '1500',
-        priceCurrency: 'INR'
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Hair Colouring & Highlights',
-          description: 'Precision color application, from natural highlights to bold fashion colors.'
-        },
-        price: '3000',
-        priceCurrency: 'INR'
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Keratin & Smoothening',
-          description: 'Strengthening treatments that repair damage and reduce frizz.'
-        },
-        price: '4999',
-        priceCurrency: 'INR'
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Bridal & Makeup Services',
-          description: 'Professional artistry enhancing features for a glamorous wedding look.'
-        },
-        price: '15000',
-        priceCurrency: 'INR'
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Facials & Skin Treatments',
-          description: 'Tailored treatments that cleanse, nourish, and refresh your skin.'
-        },
-        price: '1200',
-        priceCurrency: 'INR'
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Spa & Wellness',
-          description: 'A complete sanctuary for your mind and body with premium massages.'
-        },
-        price: '2000',
-        priceCurrency: 'INR'
-      }
-    ]
-  }
-};
-
-const servicesData = {
-  'Hair Care': [
-    { id: 'h1', title: 'Hair cuts', desc: 'Skilled professionals sculpt and transform hair, crafting personalized looks.', price: 'from ₹800', img: 'https://i.pinimg.com/736x/d3/94/0b/d3940b17db908e6eb6aadb81b8c9723f.jpg' },
-    { id: 'h2', title: 'Hair styling', desc: 'Expert styling for any occasion, from classic blowouts to intricate updos.', price: 'from ₹1000', img: 'https://i.pinimg.com/736x/e5/b1/b2/e5b1b2c63ddbb5a776235ce86b56a1b0.jpg' },
-    { id: 'h3', title: 'Hair treatments', desc: 'Deep conditioning and restorative therapies for optimal hair health.', price: 'from ₹1500', img: 'https://i.pinimg.com/1200x/8a/a1/4f/8aa14fcc15ea81074dcd4d59bdc58f3b.jpg' },
-    { id: 'h4', title: 'Hair protein treatment', desc: 'Strengthening treatments that repair damage and reduce frizz.', price: 'from ₹2500', img: 'https://i.pinimg.com/736x/29/23/42/2923423dc6eff03892ea874898c565e8.jpg' },
-    { id: 'h5', title: 'Hair transformation', desc: 'Complete makeovers combining cuts, color, and styling.', price: 'from ₹5000', img: 'https://i.pinimg.com/736x/8a/48/9e/8a489e79bdf45946f751842c06e58759.jpg' },
-    { id: 'h6', title: 'Hair colouring', desc: 'Precision color application, from natural highlights to bold fashion colors.', price: 'from ₹3000', img: 'https://i.pinimg.com/736x/4f/e5/b5/4fe5b51264b573557317085dfde44827.jpg' },
-    { id: 'h7', title: 'Hair dusting', desc: 'Careful removal of split ends without sacrificing length.', price: 'from ₹500', img: 'https://i.pinimg.com/736x/42/28/84/422884eba9e0e6cec528cdaded5eeb38.jpg' },
-  ],
-  'Skin Care': [
-    { id: 's1', title: 'Facials', desc: 'Tailored treatments that cleanse, nourish, and refresh your skin, revealing a radiant glow.', price: 'from ₹1200', img: 'https://i.pinimg.com/1200x/34/e4/5b/34e45b6b6158f541b6fa9f70c55fe41a.jpg' },
-    { id: 's2', title: 'Skin treatments', desc: 'Advanced therapies to address specific skin concerns and restore vitality.', price: 'from ₹2000', img: 'https://i.pinimg.com/1200x/4b/69/09/4b6909891a03b8e86e6c9607663ca51a.jpg' },
-    { id: 's3', title: 'Waxing', desc: 'Smooth, long-lasting hair removal using premium quality wax.', price: 'from ₹500', img: 'https://i.pinimg.com/736x/c7/1d/70/c71d7048ef2998fbc85ad1efd3422f70.jpg' },
-    { id: 's4', title: 'Scrubs', desc: 'Exfoliating body scrubs that remove dead skin cells and promote circulation.', price: 'from ₹1500', img: 'https://i.pinimg.com/736x/6c/5d/99/6c5d99fe6bd38e0ee5ad839beb617d0c.jpg' },
-    { id: 's5', title: 'Body polishing', desc: 'A luxurious treatment that leaves your entire body soft, smooth, and glowing.', price: 'from ₹3000', img: 'https://i.pinimg.com/736x/2b/82/e4/2b82e488ef1e6473f44dab4e672dbfb5.jpg' },
-    { id: 's6', title: 'Hydra facials', desc: 'Deep cleansing and hydration for a visibly refreshed and plump complexion.', price: 'from ₹2500', img: 'https://i.pinimg.com/1200x/e7/4b/c0/e74bc0b82a06981cf7e0afba039eb65b.jpg' },
-  ],
-  'Makeup': [
-    { id: 'm1', title: 'Bridal makeup', desc: 'Professional artistry enhancing features for a glamorous wedding look.', price: 'from ₹15000', img: 'https://i.pinimg.com/736x/ea/3b/43/ea3b436267f976071e35c16817d63b2f.jpg' },
-    { id: 'm2', title: 'Groom makeup', desc: 'Subtle and flawless grooming for the perfect wedding day look.', price: 'from ₹5000', img: 'https://i.pinimg.com/736x/89/34/e5/8934e5e421984a0dc537e5b94ed774e8.jpg' },
-    { id: 'm3', title: 'Light makeup', desc: 'A natural, everyday look that enhances your best features.', price: 'from ₹2000', img: 'https://i.pinimg.com/1200x/67/85/4a/67854a800c1d973296c4ae0009b1fd45.jpg' },
-    { id: 'm4', title: 'Airbrush makeup', desc: 'Flawless, long-lasting coverage perfect for high-definition photography.', price: 'from ₹5000', img: 'https://i.pinimg.com/1200x/57/18/ae/5718ae05d11055f018052a134de6cc5f.jpg' },
-    { id: 'm5', title: 'Simple makeups', desc: 'Quick and elegant makeup applications for casual events.', price: 'from ₹1500', img: 'https://i.pinimg.com/736x/62/1f/f4/621ff4bf9038dc441c1d9fdfe2eef9bb.jpg' },
-    { id: 'm6', title: 'Eye makeup', desc: 'Dramatic or subtle eye enhancements tailored to your eye shape.', price: 'from ₹1000', img: 'https://i.pinimg.com/736x/de/68/9e/de689eb7251e1083918ac6ea6d081c76.jpg' },
-  ]
+        itemOffered: { '@type': 'Service', name: service.name },
+        price: service.price.match(/[\d,]+/)[0].replaceAll(',', ''),
+        priceCurrency: 'INR',
+        description: `${group.name}: ${service.price}`,
+      }))
+    ),
+  })),
 };
 
 const Services = () => {
-  const [activeFilter, setActiveFilter] = useState('Hair Care');
+  const [activeFilter, setActiveFilter] = useState(menuCategories[0].id);
+  const activeCategory = menuCategories.find((category) => category.id === activeFilter);
 
 return (
     <>
@@ -221,63 +125,54 @@ return (
         </div>
       </section>
 
-      {/* 3. Popular Procedures (Grid with Filter) */}
+      {/* 3. 2026 Service Catalogue */}
       <section className={styles.proceduresSection}>
         <div className="container">
           <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Popular Procedures</h2>
-            
-            <div className={styles.filterGroup}>
-              {['Hair Care', 'Skin Care', 'Makeup'].map(filter => {
-                const iconMap = {
-                  'Hair Care': <i className="fa-solid fa-scissors" style={{ marginRight: '8px' }}></i>,
-                  'Skin Care': <i className="fa-solid fa-spa" style={{ marginRight: '8px' }}></i>,
-                  'Makeup': <i className="fa-solid fa-wand-magic-sparkles" style={{ marginRight: '8px' }}></i>
-                };
-                
-                return (
-                  <button 
-                    key={filter} 
-                    id={`services-filter-btn-${filter.replace(/\s+/g, '-').toLowerCase()}`}
-                    className={`${styles.filterBtn} ${activeFilter === filter ? styles.activeFilter : ''}`}
-                    onClick={() => setActiveFilter(filter)}
-                  >
-                    {iconMap[filter]}
-                    {filter}
-                  </button>
-                );
-              })}
+            <div>
+              <h2 className={styles.sectionTitle}>Service Catalogue 2026</h2>
+              <p className={styles.catalogueIntro}>Browse our services and current pricing by category.</p>
             </div>
+            <Link to="/menu" className={styles.viewAllLink}>View printable menu &rarr;</Link>
           </div>
 
-          <motion.div layout className={styles.proceduresGrid}>
-            <AnimatePresence mode="popLayout">
-              {servicesData[activeFilter].map((service, index) => (
-                <motion.div 
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  className={styles.procedureCard} 
-                  key={service.id}
-                >
-                  <div className={styles.cardImgWrapper}>
-                    <img src={service.img} alt={service.title} />
-                    <div className={styles.cardTag}>0{index + 1}</div>
-                  </div>
-                  <div className={styles.cardContent}>
-                    <h4>{service.title}</h4>
-                    <p>{service.desc}</p>
-                    <div className={styles.cardFooter}>
-                      <span className={styles.price}>{service.price}</span>
-                      <button className={styles.arrowBtn} id={`services-card-arrow-btn-${service.id}`}>&rarr;</button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <div className={styles.filterGroup} role="group" aria-label="Service categories">
+            {menuCategories.map((category) => (
+              <button
+                key={category.id}
+                id={`services-filter-btn-${category.id}`}
+                className={`${styles.filterBtn} ${activeFilter === category.id ? styles.activeFilter : ''}`}
+                onClick={() => setActiveFilter(category.id)}
+                aria-pressed={activeFilter === category.id}
+              >
+                {category.name}
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.categoryBanner}>
+            <img src={activeCategory.imageUrl} alt="" />
+            <h3>{activeCategory.name}</h3>
+          </div>
+
+          <div className={styles.catalogueGroups}>
+            {activeCategory.groups.map((group) => (
+              <section className={styles.catalogueGroup} key={group.name}>
+                <h3 className={styles.catalogueGroupTitle}>{group.name}</h3>
+                <div className={styles.catalogueGrid}>
+                  {group.items.map((service) => (
+                    <article className={styles.catalogueItem} key={`${group.name}-${service.name}`}>
+                      <h4>{service.name}</h4>
+                      <span>{service.price}</span>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+          <p className={styles.catalogueNotes}>
+            A 5% GST is applicable on all services. *Marked prices may vary depending on hair length, density, and product usage where noted in the hair sections.
+          </p>
         </div>
       </section>
 
