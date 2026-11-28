@@ -428,8 +428,8 @@ const Home = () => {
                     We pride ourselves in giving you the style that your hair deserves.
                   </p>
                   <p className={styles.expertiseServiceDesc}>
-                    Our expert stylists create bespoke looks tailored to your unique features and lifestyle. 
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+                    Our expert stylists create bespoke looks tailored to your unique features and lifestyle.
+                    From precision cuts to dimensional colour, every service is finished with premium L&#8217;Or&eacute;al products.
                   </p>
                   <button className={styles.expertiseBookBtn}>BOOK</button>
                 </div>
@@ -455,11 +455,11 @@ const Home = () => {
                 <div className={styles.expertiseTextInner}>
                   <h4 className={styles.expertiseServiceTitle}>Makeup & Bridal</h4>
                   <p className={styles.expertiseServiceIntro}>
-                    Give an intro to what your offer is about and how it helps them here.
+                    Bridal and occasion makeup that photographs beautifully and lasts all day.
                   </p>
                   <p className={styles.expertiseServiceDesc}>
-                    Flawless makeup application for your most important days, ensuring you look breathtaking. 
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+                    Flawless makeup application for your most important days, ensuring you look breathtaking.
+                    Our artists use HD and airbrush techniques for a finish that stays perfect from the first look to the last dance.
                   </p>
                   <button className={styles.expertiseBookBtn}>BOOK</button>
                 </div>
@@ -488,8 +488,8 @@ const Home = () => {
                     A complete sanctuary for your mind and body.
                   </p>
                   <p className={styles.expertiseServiceDesc}>
-                    Offering premium massages and skin treatments to rejuvenate your senses. 
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+                    Offering premium massages and skin treatments to rejuvenate your senses.
+                    Unwind with aromatherapy rituals, deep-tissue therapy and nourishing facials designed to restore balance.
                   </p>
                   <button className={styles.expertiseBookBtn}>BOOK</button>
                 </div>
@@ -523,7 +523,7 @@ const Home = () => {
                 <div className={styles.priceItem}>
                   <div className={styles.priceInfo}>
                     <span className={styles.priceName}>HAIR CUT</span>
-                    <span className={styles.priceDesc}>Curabitur id posuere libero vel aliquet ipsum</span>
+                    <span className={styles.priceDesc}>Precision cut &amp; finish tailored to you</span>
                   </div>
                   <span className={styles.priceLine}></span>
                   <span className={styles.priceValue}>₹ 699</span>
@@ -531,31 +531,31 @@ const Home = () => {
                 <div className={styles.priceItem}>
                   <div className={styles.priceInfo}>
                     <span className={styles.priceName}>HAIR SPA</span>
-                    <span className={styles.priceDesc}>Curabitur id posuere libero vel aliquet ipsum</span>
+                    <span className={styles.priceDesc}>Deep conditioning &amp; scalp therapy</span>
                   </div>
                   <span className={styles.priceLine}></span>
-                  <span className={styles.priceValue}>₹ 1299</span>
+                  <span className={styles.priceValue}>₹ 1,199</span>
                 </div>
                 <div className={styles.priceItem}>
                   <div className={styles.priceInfo}>
                     <span className={styles.priceName}>SMOOTHENING</span>
-                    <span className={styles.priceDesc}>Curabitur id posuere libero vel aliquet ipsum</span>
+                    <span className={styles.priceDesc}>Frizz-free, glossy &amp; manageable hair</span>
                   </div>
                   <span className={styles.priceLine}></span>
-                  <span className={styles.priceValue}>₹ 4999</span>
+                  <span className={styles.priceValue}>₹ 5,999</span>
                 </div>
                 <div className={styles.priceItem}>
                   <div className={styles.priceInfo}>
                     <span className={styles.priceName}>KERATIN TREATMENT</span>
-                    <span className={styles.priceDesc}>Curabitur id posuere libero vel aliquet ipsum</span>
+                    <span className={styles.priceDesc}>Repair &amp; strengthen for silky, smooth hair</span>
                   </div>
                   <span className={styles.priceLine}></span>
-                  <span className={styles.priceValue}>₹ 7999</span>
+                  <span className={styles.priceValue}>₹ 8,999</span>
                 </div>
                 <div className={styles.priceItem}>
                   <div className={styles.priceInfo}>
                     <span className={styles.priceName}>HIGHLIGHTS</span>
-                    <span className={styles.priceDesc}>Curabitur id posuere libero vel aliquet ipsum</span>
+                    <span className={styles.priceDesc}>Dimensional colour for added depth</span>
                   </div>
                   <span className={styles.priceLine}></span>
                   <span className={styles.priceValue}>₹ 399</span>
@@ -563,7 +563,7 @@ const Home = () => {
                 <div className={styles.priceItem}>
                   <div className={styles.priceInfo}>
                     <span className={styles.priceName}>GLOBAL COLOUR</span>
-                    <span className={styles.priceDesc}>Curabitur id posuere libero vel aliquet ipsum</span>
+                    <span className={styles.priceDesc}>Rich, even colour from root to tip</span>
                   </div>
                   <span className={styles.priceLine}></span>
                   <span className={styles.priceValue}>₹ 4999</span>
